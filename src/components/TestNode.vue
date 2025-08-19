@@ -42,15 +42,8 @@
         </template>
       </Popover>
       
-      <ContextMenu 
-        v-else-if="componentType === 'contextmenu'"
-        ref="contextMenuRef"
-        :model="contextMenuItems"
-        :appendTo="appendTarget"
-      />
-      
       <AutoComplete
-        v-else-if="componentType === 'autocomplete'"
+        v-if="componentType === 'autocomplete'"
         v-model="autocompleteValue"
         :suggestions="autocompleteSuggestions"
         @complete="searchAutocomplete"
@@ -72,8 +65,24 @@
       <Button 
         v-else-if="componentType === 'tooltip'"
         label="Hover for Tooltip"
-        v-tooltip.top="tooltipText"
+        v-tooltip="tooltipConfig"
+        @mouseenter="handleTooltipShow"
+        @mouseleave="handleTooltipHide"
       />
+      
+      <div 
+        v-else-if="componentType === 'contextmenu'"
+        style="padding: 8px; background: #fef3c7; border: 1px solid #f59e0b; border-radius: 4px; cursor: pointer;"
+        @contextmenu="showContextMenu"
+        @click="debugContextMenu"
+      >
+        Right-click for Context Menu
+        <ContextMenu 
+          ref="contextMenuRef"
+          :model="contextMenuItems"
+          :appendTo="appendTarget"
+        />
+      </div>
       
       <Button 
         v-else
@@ -143,9 +152,27 @@ const selectOptions = ref([
 ])
 
 const contextMenuItems = ref([
-  { label: 'Edit', icon: 'pi pi-pencil', command: () => analytics.logEvent('interaction', 'Context menu: Edit') },
-  { label: 'Copy', icon: 'pi pi-copy', command: () => analytics.logEvent('interaction', 'Context menu: Copy') },
-  { label: 'Delete', icon: 'pi pi-trash', command: () => analytics.logEvent('interaction', 'Context menu: Delete') }
+  { 
+    label: 'Edit', 
+    icon: 'pi pi-pencil', 
+    command: () => {
+      analytics.logEvent('interaction', 'Context menu: Edit', { nodeId: props.nodeId })
+    }
+  },
+  { 
+    label: 'Copy', 
+    icon: 'pi pi-copy', 
+    command: () => {
+      analytics.logEvent('interaction', 'Context menu: Copy', { nodeId: props.nodeId })
+    }
+  },
+  { 
+    label: 'Delete', 
+    icon: 'pi pi-trash', 
+    command: () => {
+      analytics.logEvent('interaction', 'Context menu: Delete', { nodeId: props.nodeId })
+    }
+  }
 ])
 
 const autocompleteSuggestions = ref([])
@@ -170,6 +197,27 @@ const appendTarget = computed(() => {
     default:
       return 'body'
   }
+})
+
+// Tooltip configuration based on strategy
+const tooltipConfig = computed(() => {
+  const baseConfig = {
+    value: tooltipText.value,
+    pt: { 
+      root: { 
+        style: 'z-index: 9999;' 
+      } 
+    }
+  }
+  
+  // For tooltip, we need to handle appendTo differently since it's a directive
+  if (props.strategy === 'self') {
+    // Tooltip directive doesn't support appendTo="self" directly
+    // We'll need a different approach for tooltips in transform containers
+    baseConfig.pt.root.style += ' position: absolute;'
+  }
+  
+  return baseConfig
 })
 
 // Event handlers
@@ -226,9 +274,43 @@ function handleOverlayHide() {
 }
 
 function triggerOverlay(e) {
-  if (props.componentType === 'contextmenu' && contextMenuRef.value) {
+  // Handle non-contextmenu overlays
+  analytics.logEvent('interaction', `${props.componentType} triggered`, {
+    nodeId: props.nodeId
+  })
+}
+
+function showContextMenu(e) {
+  console.log('🔍 Context menu triggered!', e)
+  e.preventDefault()
+  
+  if (contextMenuRef.value) {
     contextMenuRef.value.show(e)
+    handleOverlayShow()
+    console.log('🔍 Context menu shown successfully')
+  } else {
+    console.error('🔍 Context menu ref not found!')
   }
+}
+
+function debugContextMenu() {
+  console.log('🔍 Debug click - Context menu ref:', contextMenuRef.value)
+  console.log('🔍 Context menu items:', contextMenuItems.value)
+  console.log('🔍 Component type:', props.componentType)
+  console.log('🔍 Append target:', appendTarget.value)
+}
+
+function handleTooltipShow() {
+  analytics.logEvent('overlay', 'Tooltip shown', {
+    nodeId: props.nodeId,
+    strategy: props.strategy
+  })
+}
+
+function handleTooltipHide() {
+  analytics.logEvent('overlay', 'Tooltip hidden', {
+    nodeId: props.nodeId
+  })
 }
 
 function searchAutocomplete(event) {
