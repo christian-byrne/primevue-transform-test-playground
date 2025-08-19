@@ -85,14 +85,14 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, nextTick } from 'vue'
-import { useAnalyticsStore } from '../stores/analytics.js'
-import Select from 'primevue/select'
-import Popover from 'primevue/popover'
+import AutoComplete from 'primevue/autocomplete'
 import Button from 'primevue/button'
 import ContextMenu from 'primevue/contextmenu'
-import AutoComplete from 'primevue/autocomplete'
 import DatePicker from 'primevue/datepicker'
+import Popover from 'primevue/popover'
+import Select from 'primevue/select'
+import { computed, nextTick, onMounted, ref } from 'vue'
+import { useAnalyticsStore } from '../stores/analytics.js'
 
 const props = defineProps({
   nodeId: {

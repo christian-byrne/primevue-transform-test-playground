@@ -218,14 +218,14 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted, watch, nextTick } from 'vue'
-import { useAnalyticsStore } from './stores/analytics.js'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useTransformCanvas } from './composables/useTransformCanvas.js'
+import { useAnalyticsStore } from './stores/analytics.js'
 
-import TestNode from './components/TestNode.vue'
-import AnalyticsPanel from './components/AnalyticsPanel.vue'
-import Select from 'primevue/select'
 import Button from 'primevue/button'
+import Select from 'primevue/select'
+import AnalyticsPanel from './components/AnalyticsPanel.vue'
+import TestNode from './components/TestNode.vue'
 
 const analytics = useAnalyticsStore()
 
