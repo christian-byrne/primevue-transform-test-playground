@@ -1,0 +1,261 @@
+/* Base styles for the playground */
+
+.playground-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr 300px;
+  grid-template-rows: 80px 1fr 200px;
+  grid-template-areas: 
+    "header header header"
+    "left-panel main-area right-panel"
+    "bottom-panel bottom-panel bottom-panel";
+  height: 100vh;
+  gap: 8px;
+  padding: 8px;
+}
+
+.header-panel {
+  grid-area: header;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.left-analytics {
+  grid-area: left-panel;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.main-experiment-area {
+  grid-area: main-area;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.right-analytics {
+  grid-area: right-panel;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+.bottom-analytics {
+  grid-area: bottom-panel;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  overflow: hidden;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* Canvas area that can be transformed */
+.transform-canvas {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: 
+    radial-gradient(circle at 20px 20px, #e9ecef 1px, transparent 1px),
+    radial-gradient(circle at 20px 20px, #e9ecef 1px, transparent 1px);
+  background-size: 20px 20px;
+  background-position: 0 0, 10px 10px;
+  cursor: grab;
+  overflow: hidden;
+}
+
+.transform-canvas:active {
+  cursor: grabbing;
+}
+
+.transform-container {
+  transform-origin: 0 0;
+  transition: transform 0.1s ease-out;
+  width: 2000px;
+  height: 2000px;
+  position: relative;
+}
+
+/* Test nodes for the canvas */
+.test-node {
+  position: absolute;
+  width: 200px;
+  height: 120px;
+  background: white;
+  border: 2px solid #6366f1;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.test-node:hover {
+  border-color: #4f46e5;
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+}
+
+.test-node h4 {
+  margin: 0;
+  color: #1e293b;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.test-node p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  flex-grow: 1;
+}
+
+/* Analytics panel styles */
+.analytics-header {
+  padding: 16px;
+  border-bottom: 1px solid #e9ecef;
+  background: #f8f9fa;
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 14px;
+}
+
+.analytics-content {
+  padding: 16px;
+  height: calc(100% - 57px);
+  overflow-y: auto;
+}
+
+.metric-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.metric-item:last-child {
+  border-bottom: none;
+}
+
+.metric-label {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.metric-value {
+  font-size: 12px;
+  color: #1e293b;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+}
+
+.log-entry {
+  font-size: 11px;
+  padding: 4px 8px;
+  margin: 2px 0;
+  border-radius: 4px;
+  font-family: 'Courier New', monospace;
+}
+
+.log-info {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-left: 3px solid #3b82f6;
+}
+
+.log-warning {
+  background: #fefce8;
+  color: #a16207;
+  border-left: 3px solid #eab308;
+}
+
+.log-error {
+  background: #fef2f2;
+  color: #dc2626;
+  border-left: 3px solid #ef4444;
+}
+
+.log-success {
+  background: #f0fdf4;
+  color: #166534;
+  border-left: 3px solid #22c55e;
+}
+
+/* Control styles */
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.control-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #374151;
+  white-space: nowrap;
+}
+
+.strategy-selector {
+  min-width: 200px;
+}
+
+.zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.zoom-button {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d1d5db;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  color: #374151;
+  font-weight: 600;
+}
+
+.zoom-button:hover {
+  background: #f9fafb;
+  border-color: #9ca3af;
+}
+
+.zoom-level {
+  font-size: 12px;
+  font-family: 'Courier New', monospace;
+  color: #6b7280;
+  min-width: 60px;
+  text-align: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 1400px) {
+  .playground-layout {
+    grid-template-columns: 250px 1fr 250px;
+  }
+}
+
+@media (max-width: 1200px) {
+  .playground-layout {
+    grid-template-columns: 200px 1fr 200px;
+  }
+}

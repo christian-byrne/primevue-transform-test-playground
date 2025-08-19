@@ -1,0 +1,48 @@
+{
+  "name": "primevue-overlay-transform-playground",
+  "version": "1.0.0",
+  "description": "Research tool for testing PrimeVue overlay positioning in transform-based layouts",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "test:coverage": "vitest --coverage"
+  },
+  "keywords": [
+    "primevue",
+    "vue",
+    "overlay",
+    "positioning",
+    "transform",
+    "research",
+    "playground"
+  ],
+  "author": "Research Project",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "."
+  },
+  "dependencies": {
+    "vue": "^3.5.0",
+    "primevue": "^4.3.7",
+    "@primevue/themes": "^4.3.7",
+    "@primeuix/styled": "^0.7.2",
+    "@primeuix/utils": "^0.6.1",
+    "@primeuix/styles": "^1.2.3",
+    "primeicons": "^7.0.0",
+    "pinia": "^2.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.0.0",
+    "@vue/test-utils": "^2.4.0",
+    "jsdom": "^25.0.0",
+    "vite": "^6.0.0",
+    "vitest": "^2.0.0",
+    "@vitest/ui": "^2.0.0",
+    "@vitest/coverage-v8": "^2.0.0"
+  }
+}
